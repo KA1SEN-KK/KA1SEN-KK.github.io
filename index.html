@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ruikai Li</title>
+<title>李睿铠 | Ruikai Li</title>
 <style>
   :root {
     --fg: #1a1a1a;
@@ -25,6 +25,12 @@
           "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
   }
   main { max-width: 860px; margin: 0 auto; }
+  .language-switch { display: flex; justify-content: flex-end; align-items: center; gap: 9px; margin-bottom: 16px; font-size: 0.9rem; }
+  .language-switch button { font: inherit; color: var(--muted); background: transparent; border: 0; padding: 4px 6px; cursor: pointer; border-radius: 3px; }
+  .language-switch button[aria-pressed="true"] { color: var(--accent); font-weight: 600; }
+  .language-switch button:hover { color: var(--accent); }
+  .language-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .language-switch .sep { margin: 0; }
   h1 { font-size: 2rem; margin: 0 0 6px; letter-spacing: -0.02em; }
   .sub { color: var(--muted); margin: 0 0 2px; }
   .pronoun { color: var(--muted); font-size: 0.95rem; }
@@ -78,13 +84,19 @@
 <body>
 <main>
 
-  <h1>Ruikai Li</h1>
-  <p class="sub">Undergraduate Student, The Hong Kong University of Science and Technology (Guangzhou)</p>
+  <nav class="language-switch" aria-label="Language / 语言">
+    <button type="button" data-lang="zh-CN" lang="zh-CN" aria-pressed="true">中文</button>
+    <span class="sep" aria-hidden="true">/</span>
+    <button type="button" data-lang="en" lang="en" aria-pressed="false">English</button>
+  </nav>
+
+  <h1 data-i18n="name">李睿铠 (Ruikai Li)</h1>
+  <p class="sub" data-i18n="affiliation">香港科技大学（广州）本科生</p>
   <p class="pronoun">he/him</p>
 
   <!-- IMPORTANT: OpenReview requires the page to show your name AND email in plain text. -->
   <p class="contact">
-    Email: <a href="mailto:rli321@connect.hkust-gz.edu.cn">rli321@connect.hkust-gz.edu.cn</a>
+    <span data-i18n="email">邮箱：</span> <a href="mailto:rli321@connect.hkust-gz.edu.cn">rli321@connect.hkust-gz.edu.cn</a>
     <span class="sep">·</span>
     <a href="https://github.com/KA1SEN-KK">GitHub</a>
     <!-- 有 ORCID 后在这里加回来，格式：
@@ -92,26 +104,19 @@
     -->
   </p>
 
-  <h2>About</h2>
-  <p>
-    I am an undergraduate student at HKUST(GZ), interested in machine learning systems
-    and high-performance computing. My research focuses on building efficient systems
-    for large language model training, inference, and reinforcement learning post-training.
-    I am particularly interested in GPU resource sharing, fine-grained workload scheduling,
-    and memory-efficient execution, with the goal of improving end-to-end performance
-    and hardware utilization.
-  </p>
+  <h2 data-i18n="aboutHeading">关于我</h2>
+  <p data-i18n="about">我是香港科技大学（广州）的本科生，研究兴趣为机器学习系统（MLSys）与高性能计算（HPC）。目前主要研究高效的大语言模型（LLM）训练、推理及强化学习后训练（RL Post-Training）系统，尤其关注 GPU 资源共享、细粒度任务调度和显存高效利用，以提升端到端系统性能与硬件利用率。</p>
 
-  <h2>Research Interests</h2>
+  <h2 data-i18n="interestsHeading">研究方向</h2>
   <ul>
-    <li>Machine Learning Systems (MLSys)</li>
-    <li>Efficient LLM Training, Inference, and Serving</li>
-    <li>Reinforcement Learning Post-Training Systems</li>
-    <li>GPU Scheduling, Resource Sharing, and Memory Management</li>
-    <li>High-Performance Computing and GPU Kernel Optimization</li>
+    <li data-i18n="interest0">机器学习系统（MLSys）</li>
+    <li data-i18n="interest1">高效 LLM 训练、推理与 Serving</li>
+    <li data-i18n="interest2">强化学习后训练系统（RL Post-Training）</li>
+    <li data-i18n="interest3">GPU 调度、资源共享与显存管理</li>
+    <li data-i18n="interest4">高性能计算（HPC）与 GPU Kernel 优化</li>
   </ul>
 
-  <h2>Selected Publications</h2>
+  <h2 data-i18n="publicationsHeading">代表性论文</h2>
   <article class="publication">
     <figure>
       <a href="https://arxiv.org/pdf/2611.27119#page=4">
@@ -125,16 +130,57 @@
     <div>
       <h3><a href="https://arxiv.org/abs/2611.27119">CTRL: Concurrent Training and Rollout for LLM Reinforcement Learning via GPU Co-Residency</a></h3>
       <p class="authors">Ruijia Yang, <strong>Ruikai Li</strong>, Zeyi Wen</p>
-      <p class="description">CTRL enables concurrent training and rollout on every GPU through a host-owned learner and a persistent rollout engine. It improves RL post-training throughput by 1.11–2.24× over the stronger of verl's asynchronous baselines across 24 workload settings under a bounded policy staleness constraint.</p>
-      <p class="item-meta">arXiv preprint · November 2026</p>
+      <p class="description" data-i18n="ctrlDescription">CTRL 通过 Host-owned Learner 和常驻的 Rollout Engine，实现每张 GPU 上训练与 Rollout 的并发执行。在限定 Policy Staleness 的条件下，CTRL 在 24 种工作负载配置中，相较于 verl 两种异步基线中表现更优的一种，实现了 1.11–2.24× 的 RL 后训练吞吐量。</p>
+      <p class="item-meta" data-i18n="ctrlMeta">arXiv 预印本 · 2026 年 11 月</p>
       <p class="paper-links"><a href="https://arxiv.org/abs/2611.27119">[arXiv]</a> <span class="sep">·</span> <a href="https://arxiv.org/pdf/2611.27119">[PDF]</a></p>
     </div>
   </article>
 
   <footer>
-    Last updated: December 10, 2026
+    <span data-i18n="updated">最后更新：2026 年 12 月 10 日</span>
   </footer>
 
 </main>
+<script>
+  (() => {
+    const nodes = [...document.querySelectorAll('[data-i18n]')];
+    const zh = Object.fromEntries(nodes.map(node => [node.dataset.i18n, node.textContent]));
+    const en = {
+  "name": "Ruikai Li",
+  "affiliation": "Undergraduate Student, The Hong Kong University of Science and Technology (Guangzhou)",
+  "email": "Email:",
+  "aboutHeading": "About",
+  "about": "I am an undergraduate student at HKUST(GZ), interested in machine learning systems and high-performance computing. My research focuses on building efficient systems for large language model training, inference, and reinforcement learning post-training. I am particularly interested in GPU resource sharing, fine-grained workload scheduling, and memory-efficient execution, with the goal of improving end-to-end performance and hardware utilization.",
+  "interestsHeading": "Research Interests",
+  "publicationsHeading": "Selected Publications",
+  "ctrlDescription": "CTRL enables concurrent training and rollout on every GPU through a host-owned learner and a persistent rollout engine. It improves RL post-training throughput by 1.11–2.24× over the stronger of verl's asynchronous baselines across 24 workload settings under a bounded policy staleness constraint.",
+  "ctrlMeta": "arXiv preprint · November 2026",
+  "updated": "Last updated: December 10, 2026",
+  "interest0": "Machine Learning Systems (MLSys)",
+  "interest1": "Efficient LLM Training, Inference, and Serving",
+  "interest2": "Reinforcement Learning Post-Training Systems",
+  "interest3": "GPU Scheduling, Resource Sharing, and Memory Management",
+  "interest4": "High-Performance Computing and GPU Kernel Optimization"
+};
+    const buttons = [...document.querySelectorAll('[data-lang]')];
+    function setLanguage(lang) {
+      const isEnglish = lang === 'en';
+      const dictionary = isEnglish ? en : zh;
+      document.documentElement.lang = isEnglish ? 'en' : 'zh-CN';
+      document.title = isEnglish ? 'Ruikai Li' : '李睿铠 | Ruikai Li';
+      nodes.forEach(node => {
+        node.textContent = dictionary[node.dataset.i18n];
+      });
+      buttons.forEach(button => {
+        button.setAttribute('aria-pressed', String(button.dataset.lang === document.documentElement.lang));
+      });
+      try { localStorage.setItem('site-language', document.documentElement.lang); } catch (_) {}
+    }
+    buttons.forEach(button => button.addEventListener('click', () => setLanguage(button.dataset.lang)));
+    let initial = 'zh-CN';
+    try { if (localStorage.getItem('site-language') === 'en') initial = 'en'; } catch (_) {}
+    setLanguage(initial);
+  })();
+</script>
 </body>
 </html>
