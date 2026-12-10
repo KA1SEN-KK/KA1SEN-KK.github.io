@@ -24,7 +24,7 @@
     font: 16px/1.75 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
           "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
   }
-  main { max-width: 680px; margin: 0 auto; }
+  main { max-width: 860px; margin: 0 auto; }
   h1 { font-size: 2rem; margin: 0 0 6px; letter-spacing: -0.02em; }
   .sub { color: var(--muted); margin: 0 0 2px; }
   .pronoun { color: var(--muted); font-size: 0.95rem; }
@@ -42,6 +42,36 @@
   li { margin-bottom: 8px; }
   .item-title { font-weight: 600; }
   .item-meta { color: var(--muted); font-size: 0.93rem; }
+  .publication {
+    display: grid;
+    grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+    padding: 8px 0 20px;
+  }
+  .publication figure { margin: 4px 0 0; }
+  .publication figure a { display: block; }
+  .publication img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+  }
+  .publication figcaption { margin-top: 5px; font-size: 0.75rem; color: var(--muted); line-height: 1.4; }
+  .publication figcaption a { display: inline; color: inherit; }
+  .publication h3 { margin: 0 0 6px; font-size: 1.08rem; line-height: 1.4; font-weight: 600; }
+  .publication h3 a, .paper-links a { color: var(--accent); text-decoration: none; }
+  .publication h3 a:hover, .paper-links a:hover { text-decoration: underline; }
+  .publication .authors { margin-bottom: 8px; font-size: 0.95rem; }
+  .publication .description { color: var(--muted); font-size: 0.92rem; line-height: 1.65; margin-bottom: 8px; }
+  .publication .paper-links { font-size: 0.9rem; margin: 8px 0 0; }
+  @media (max-width: 620px) {
+    body { padding: 36px 20px 64px; }
+    .publication { grid-template-columns: 1fr; gap: 12px; }
+    .publication figure { max-width: 420px; }
+  }
   footer { margin-top: 56px; color: var(--muted); font-size: 0.82rem; }
 </style>
 </head>
@@ -64,30 +94,46 @@
 
   <h2>About</h2>
   <p>
-    I am an undergraduate student at HKUST(GZ), working on machine learning systems,
-    large language model inference, and AI infrastructure. My current work focuses on
-    performance optimization of attention kernels on multi-GPU clusters.
+    I am an undergraduate student at HKUST(GZ), interested in machine learning systems
+    and high-performance computing. My research focuses on building efficient systems
+    for large language model training, inference, and reinforcement learning post-training.
+    I am particularly interested in GPU resource sharing, fine-grained workload scheduling,
+    and memory-efficient execution, with the goal of improving end-to-end performance
+    and hardware utilization.
   </p>
 
   <h2>Research Interests</h2>
   <ul>
     <li>Machine Learning Systems (MLSys)</li>
-    <li>LLM Inference and Serving</li>
-    <li>AI Infrastructure and High-Performance Computing</li>
-    <li>GPU Kernel Optimization, MPI</li>
+    <li>Efficient LLM Training, Inference, and Serving</li>
+    <li>Reinforcement Learning Post-Training Systems</li>
+    <li>GPU Scheduling, Resource Sharing, and Memory Management</li>
+    <li>High-Performance Computing and GPU Kernel Optimization</li>
   </ul>
 
-  <h2>Projects</h2>
-  <!-- TODO: 留空，以后在这里加 <ul><li>...</li></ul> -->
+  <h2>Selected Publications</h2>
+  <article class="publication">
+    <figure>
+      <a href="https://arxiv.org/pdf/2611.27119#page=4">
+        <img src="https://www.zhongzhuzhou.org/figures/2026-12-03-ctrl-01-architecture.png"
+             width="1000" height="420"
+             alt="CTRL architecture: host-owned policy lifecycle and concurrent learner and rollout execution on every GPU">
+      </a>
+      <figcaption>Figure 5 from CTRL; image crop via <a href="https://www.zhongzhuzhou.org/blog/2026-12-03-ctrl-technical-review-en/">Zhongzhu Zhou's technical review</a>.</figcaption>
+    </figure>
+    <div>
+      <h3><a href="https://arxiv.org/abs/2611.27119">CTRL: Concurrent Training and Rollout for LLM Reinforcement Learning via GPU Co-Residency</a></h3>
+      <p class="authors">Ruijia Yang, <strong>Ruikai Li</strong>, Zeyi Wen</p>
+      <p class="description">CTRL enables concurrent training and rollout on every GPU through a host-owned learner and a persistent rollout engine. It improves RL post-training throughput by 1.11–2.24× over the stronger of verl's asynchronous baselines across 24 workload settings under a bounded policy staleness constraint.</p>
+      <p class="item-meta">arXiv preprint · November 2026</p>
+      <p class="paper-links"><a href="https://arxiv.org/abs/2611.27119">[arXiv]</a> <span class="sep">·</span> <a href="https://arxiv.org/pdf/2611.27119">[PDF]</a></p>
+    </div>
+  </article>
 
   <footer>
-    Last updated: <span id="d"></span>
+    Last updated: December 10, 2026
   </footer>
 
 </main>
-<script>
-  document.getElementById('d').textContent =
-    new Date().toLocaleDateString('en-CA', { year: 'numeric', month: '2-digit', day: '2-digit' });
-</script>
 </body>
 </html>
