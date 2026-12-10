@@ -115,11 +115,12 @@
   <article class="publication">
     <figure>
       <a href="https://arxiv.org/pdf/2611.27119#page=4">
-        <img src="https://www.zhongzhuzhou.org/figures/2026-12-03-ctrl-01-architecture.png"
-             width="1000" height="420"
+        <img src="assets/ctrl-architecture.png"
+             onerror="this.onerror=null;this.src='https://www.zhongzhuzhou.org/figures/2026-12-03-ctrl-01-architecture.png';document.getElementById('ctrl-figure-credit').hidden=false;"
+             width="1536" height="606"
              alt="CTRL architecture: host-owned policy lifecycle and concurrent learner and rollout execution on every GPU">
       </a>
-      <figcaption>Figure 5 from CTRL; image crop via <a href="https://www.zhongzhuzhou.org/blog/2026-12-03-ctrl-technical-review-en/">Zhongzhu Zhou's technical review</a>.</figcaption>
+      <figcaption id="ctrl-figure-credit" hidden>Figure 5 from CTRL; fallback image crop via <a href="https://www.zhongzhuzhou.org/blog/2026-12-03-ctrl-technical-review-en/">Zhongzhu Zhou's technical review</a>.</figcaption>
     </figure>
     <div>
       <h3><a href="https://arxiv.org/abs/2611.27119">CTRL: Concurrent Training and Rollout for LLM Reinforcement Learning via GPU Co-Residency</a></h3>
